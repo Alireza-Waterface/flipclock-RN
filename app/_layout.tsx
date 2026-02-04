@@ -1,4 +1,5 @@
 import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
+import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
@@ -14,6 +15,20 @@ export default function RootLayout() {
     useEffect(() => {
       SplashScreen.hideAsync();
     }, []);
+
+    const [fontsLoaded, fontError] = useFonts({
+      'JB-Mono': require('../assets/fonts/JetBrainsMono.ttf'),
+    });
+
+    useEffect(() => {
+      if (fontsLoaded || fontError) {
+        SplashScreen.hideAsync();
+      }
+    }, [fontsLoaded, fontError]);
+
+    if (!fontsLoaded && !fontError) {
+      return null;
+    }
 
     return (
       <GestureHandlerRootView style={{ flex: 1 }}>
